@@ -84,9 +84,9 @@ export const OpenAiDialog = ({
 
     return (
         <Dialog open={open} onOpenChange={onOpenChange}>
-            <DialogContent>
+            <DialogContent className="overflow-y-auto">
                 <DialogHeader>
-                    <DialogTitle>OpenAi configuration</DialogTitle>
+                    <DialogTitle>OpenAI Configuration</DialogTitle>
                     <DialogDescription>
                         Configure the AI model and prompts for this node.
                     </DialogDescription>
@@ -130,7 +130,7 @@ export const OpenAiDialog = ({
                                         }
                                         <FormControl>
                                             <SelectTrigger className="w-full">
-                                                <SelectValue placeholder="Select a placeholder" />
+                                                <SelectValue placeholder="Select a credential" />
                                             </SelectTrigger>
                                         </FormControl>
                                         <SelectContent>
@@ -145,6 +145,7 @@ export const OpenAiDialog = ({
                                                             alt="OpenAI"
                                                             width={16}
                                                             height={16}
+                                                            className="dark:invert"
                                                         />
                                                         {option.name}
                                                     </div>
@@ -164,8 +165,8 @@ export const OpenAiDialog = ({
                                     <FormLabel>System Prompt (Optional)</FormLabel>
                                     <FormControl>
                                         <Textarea
-                                            placeholder="You are helful assitant."
-                                            className="min-h-[80px font-mono text-sm"
+                                            placeholder="You are a helpful assistant."
+                                            className="min-h-[80px] font-mono text-sm"
                                             {...field} />
                                     </FormControl>
                                     <FormDescription>
@@ -185,8 +186,8 @@ export const OpenAiDialog = ({
                                     <FormLabel>User Prompt</FormLabel>
                                     <FormControl>
                                         <Textarea
-                                            placeholder="Summerize the text {{json httpResponse.data}}."
-                                            className="min-h-[120px font-mono text-sm"
+                                            placeholder="Summarize the text {{json httpResponse.data}}."
+                                            className="min-h-[120px] font-mono text-sm"
                                             {...field} />
                                     </FormControl>
                                     <FormDescription>

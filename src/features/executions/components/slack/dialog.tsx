@@ -66,11 +66,11 @@ export const SlackDialog = ({
 
     return (
         <Dialog open={open} onOpenChange={onOpenChange}>
-            <DialogContent>
+            <DialogContent className="overflow-y-auto">
                 <DialogHeader>
-                    <DialogTitle>Slack configuration</DialogTitle>
+                    <DialogTitle>Slack Configuration</DialogTitle>
                     <DialogDescription>
-                        Configure to the Slack webhook settings for this node.
+                        Configure the Slack webhook settings for this node.
                     </DialogDescription>
                 </DialogHeader>
                 <Form {...form}>
@@ -130,7 +130,7 @@ export const SlackDialog = ({
                                     <FormControl>
                                         <Textarea
                                             placeholder="Summary: {{myGemini.text}}"
-                                            className="min-h-[80px font-mono text-sm"
+                                            className="min-h-[80px] font-mono text-sm"
                                             {...field} />
                                     </FormControl>
                                     <FormDescription>

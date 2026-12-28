@@ -72,9 +72,9 @@ export const HttpRequestDialog = ({
 
     return (
         <Dialog open={open} onOpenChange={onOpenChange}>
-            <DialogContent>
+            <DialogContent className="overflow-y-auto">
                 <DialogHeader>
-                    <DialogTitle>HTTP Request Trigger</DialogTitle>
+                    <DialogTitle>HTTP Request</DialogTitle>
                     <DialogDescription>
                         Configure settings for the HTTP Request node.
                     </DialogDescription>
@@ -166,14 +166,13 @@ export const HttpRequestDialog = ({
                                             placeholder={
                                                 '{\n "useId": "{{httpResponse.data.id}}",\n "name": "{{httpResponse.data.name}}",\n "itmes":"httpResponse.data.items}}"\n}'
                                             }
-                                            className="min-h-[120px font-mono text-sm"
+                                            className="min-h-[120px] font-mono text-sm"
                                             {...field} />
                                     </FormControl>
                                     <FormDescription>
-                                        JSON with <template> variables. Use {"{{variables}}}"}
-                                            for simple values or {"{{json variable}}"} to
-                                            stringify objects
-                                        </template>
+                                        JSON with template variables. Use {"{{variables}}"}
+                                        for simple values or {"{{json variable}}"} to
+                                        stringify objects
                                     </FormDescription>
                                     <FormMessage />
                                 </FormItem>

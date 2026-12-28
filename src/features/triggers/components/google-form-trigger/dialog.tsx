@@ -37,9 +37,9 @@ export const GoogleFormTriggerDialog = ({
         <Dialog open={open} onOpenChange={onOpenChange}>
             <DialogContent>
                 <DialogHeader>
-                    <DialogTitle>Goolge Form Trigger Configuration</DialogTitle>
+                    <DialogTitle>Google Form Trigger Configuration</DialogTitle>
                     <DialogDescription>
-                        Use this webhook URL in your Google Form's Apps Script tp trigger this workflow when a form is submitted.
+                        Use this webhook URL in your Google Form&apos;s Apps Script to trigger this workflow when a form is submitted.
                     </DialogDescription>
                 </DialogHeader>
                 <div className="space-y-4">
@@ -52,7 +52,7 @@ export const GoogleFormTriggerDialog = ({
                                 id="webhook-url"
                                 value={webhookUrl}
                                 readOnly
-                                className="font-memo text-sm"
+                                className="font-mono text-sm"
                             />
                             <Button
                                 type="button"
@@ -68,7 +68,7 @@ export const GoogleFormTriggerDialog = ({
                         <h4 className="font-medium text-sm">
                             Setup instructions
                         </h4>
-                        <ol className="text-sm text-muted-foregroound space-y-2 list-decimal list-inside"> 
+                        <ol className="text-sm text-muted-foreground space-y-2 list-decimal list-inside">
                             <li>Open your Google Form</li>
                             <li>Click the three dots menu → Script Editor </li>
                             <li>Copy and paste the script below</li>
@@ -79,25 +79,25 @@ export const GoogleFormTriggerDialog = ({
                     </div>
                     <div className="rounded-lg bg-muted p-4 space-y-3">
                         <h4 className="font-medium text-sm">Google Apps Script</h4>
-                    <Button
-                    type="button"
-                    variant="outline"
-                    onClick={async () => {
-                        const script = generateGoogleFormScript(webhookUrl);
-                        try {
-                            await navigator.clipboard.writeText(script);
-                            toast.success("Script copied to clipboard");
-                        } catch {
-                            toast.error("Failed to copy Script to clipboard");
-                        }
-                    }}
-                    >
-                        <CopyIcon className="size-4 mr-2" />
-                        Copy Google Apps Script
-                    </Button>
-                    <p className="text-xs text-muted-foreground">
-                        This script includes your webhook URL and handled form submissions
-                    </p>
+                        <Button
+                            type="button"
+                            variant="outline"
+                            onClick={async () => {
+                                const script = generateGoogleFormScript(webhookUrl);
+                                try {
+                                    await navigator.clipboard.writeText(script);
+                                    toast.success("Script copied to clipboard");
+                                } catch {
+                                    toast.error("Failed to copy Script to clipboard");
+                                }
+                            }}
+                        >
+                            <CopyIcon className="size-4 mr-2" />
+                            Copy Google Apps Script
+                        </Button>
+                        <p className="text-xs text-muted-foreground">
+                            This script includes your webhook URL and handled form submissions
+                        </p>
                     </div>
                     <div className="rounded-lg bg-muted p-4 space-y-2">
                         <h4 className="font-medium text-sm">Available Variables</h4>

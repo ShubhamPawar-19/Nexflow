@@ -85,7 +85,7 @@ export const GeminiDialog = ({
             <Dialog open={open} onOpenChange={onOpenChange}>
                 <DialogContent className="flex max-h-[90vh] max-w-2xl flex-col p-0">
                     <DialogHeader className="px-6 pt-6 pb-4 border-b">
-                        <DialogTitle>Gemini configuration</DialogTitle>
+                        <DialogTitle>Gemini Configuration</DialogTitle>
                         <DialogDescription>
                             Configure the AI model and prompts for this node.
                         </DialogDescription>
@@ -131,7 +131,7 @@ export const GeminiDialog = ({
                                             >
                                                 <FormControl>
                                                     <SelectTrigger className="w-full">
-                                                        <SelectValue placeholder="Select a placeholder" />
+                                                        <SelectValue placeholder="Select a credential" />
                                                     </SelectTrigger>
                                                 </FormControl>
                                                 <SelectContent>
@@ -200,7 +200,7 @@ export const GeminiDialog = ({
                                             <FormLabel>System Prompt (Optional)</FormLabel>
                                             <FormControl>
                                                 <Textarea
-                                                    placeholder="You are helful assitant."
+                                                    placeholder="You are a helpful assistant."
                                                     className="min-h-20 font-mono text-sm"
                                                     {...field} />
                                             </FormControl>
@@ -221,7 +221,7 @@ export const GeminiDialog = ({
                                             <FormLabel>User Prompt</FormLabel>
                                             <FormControl>
                                                 <Textarea
-                                                    placeholder="Summerize the text {{json httpResponse.data}}."
+                                                    placeholder="Summarize the text {{json httpResponse.data}}."
                                                     className="min-h-32 font-mono text-sm"
                                                     {...field} />
                                             </FormControl>
@@ -234,7 +234,7 @@ export const GeminiDialog = ({
                                     )}
                                 />
                             </div>
-                            <DialogFooter className="sticky bottom border-t bg-background px-6 py-4">
+                            <DialogFooter className="sticky bottom-0 border-t bg-background px-6 py-4">
                                 <Button type="submit">Save</Button>
                             </DialogFooter>
                         </form>

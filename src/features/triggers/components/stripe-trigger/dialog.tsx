@@ -51,7 +51,7 @@ export const StripeTriggerDialog = ({
                                 id="webhook-url"
                                 value={webhookUrl}
                                 readOnly
-                                className="font-memo text-sm"
+                                className="font-mono text-sm"
                             />
                             <Button
                                 type="button"
@@ -67,13 +67,13 @@ export const StripeTriggerDialog = ({
                         <h4 className="font-medium text-sm">
                             Setup instructions
                         </h4>
-                        <ol className="text-sm text-muted-foregroound space-y-2 list-decimal list-inside">
+                        <ol className="text-sm text-muted-foreground space-y-2 list-decimal list-inside">
                             <li>Open your Stripe Dashboard</li>
                             <li>Go to Developers → Webhooks </li>
-                            <li>Click "Add endpoint"</li>
-                            <li>Pate the webhook URL above</li>
-                            <li>Select events to listen for (e.g., payment_intent.succeede)</li>
-                            <li>Save the signing secrete</li>
+                            <li>Click &quot;Add endpoint&quot;</li>
+                            <li>Paste the webhook URL above</li>
+                            <li>Select events to listen for (e.g., payment_intent.succeeded)</li>
+                            <li>Save the signing secret</li>
                         </ol>
                     </div>
                     

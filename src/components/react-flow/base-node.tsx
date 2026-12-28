@@ -16,10 +16,10 @@ export function BaseNode({
   return (
     <div
       className={cn(
-        "bg-card text-card-foreground relative rounded-md border transition-all",
-        "hover:bg-accent",
-        "in-[.selected]:border-muted-foreground",
-        "in-[.selected]:shadow-lg",
+        "bg-card text-card-foreground relative rounded-md border border-border shadow-xs transition-colors",
+        "hover:bg-accent/50",
+        "in-[.selected]:border-primary/60",
+        "in-[.selected]:shadow-md",
         className,
       )}
       tabIndex={0}
@@ -27,16 +27,13 @@ export function BaseNode({
     >
       {props.children}
     {status === "error" && (
-        <XCircleIcon className="absolute right-0.5 bottom-0.5 
-        size-2 text-red-700 stroke-3"/>
+        <XCircleIcon className="absolute right-0.5 bottom-0.5 size-2.5 text-destructive stroke-[2.5]"/>
       )}
       {status === "success" && (
-        <CheckCircle2Icon className="absolute right-0.5 bottom-0.5 
-        size-2 text-green-700 stroke-3"/>
+        <CheckCircle2Icon className="absolute right-0.5 bottom-0.5 size-2.5 text-success stroke-[2.5]"/>
       )}
       {status === "loading" && (
-        <Loader2Icon className="absolute right-0.5 bottom-0.5 
-        size-2 text-blue-700 stroke-3 animate-spin"/>
+        <Loader2Icon className="absolute right-0.5 bottom-0.5 size-2.5 text-info stroke-[2.5] animate-spin"/>
       )}
       </div>
   );

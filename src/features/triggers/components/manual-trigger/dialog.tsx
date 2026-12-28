@@ -21,7 +21,7 @@ export const ManualTriggerDialog =  ({
                     </DialogDescription>
                 </DialogHeader>
                 <div className="py-4">
-                    <p className="text-sm text-muted-foreground">Used to manually exexute a workflow, no configuration available.</p>
+                    <p className="text-sm text-muted-foreground">Used to manually execute a workflow. No configuration is available.</p>
                 </div>
             </DialogContent>
         </Dialog>

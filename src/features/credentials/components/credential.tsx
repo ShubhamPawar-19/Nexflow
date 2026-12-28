@@ -215,7 +215,7 @@ export const CredentialForm = ({
         <>
             {modal}
 
-            <Card className="shadow-none">
+            <Card className="shadow-xs">
                 <CardHeader>
                     <CardTitle>
                         {isEdit
@@ -291,6 +291,7 @@ export const CredentialForm = ({
                                                                     alt={option.label}
                                                                     width={16}
                                                                     height={16}
+                                                                    className={option.value === CredentialType.OPENAI ? "dark:invert" : undefined}
                                                                 />
 
                                                                 {option.label}
@@ -389,8 +390,8 @@ export const CredentialForm = ({
 
                             {isGmail && (
                                 <div className="space-y-3">
-                                    <div className="rounded-lg border p-4">
-                                        <p className="text-sm font-medium">
+                                    <div className="rounded-lg border bg-muted/40 p-4">
+                                        <p className="text-sm font-medium text-foreground">
                                             Connect your Gmail account
                                         </p>
 

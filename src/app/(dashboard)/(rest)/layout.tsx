@@ -1,15 +1,12 @@
 import { AppHeader } from "@/components/app-header";
 
-
-const Layout = ({ children }: { children: React.ReactNode; }) => {
-    return (
+const Layout = ({ children }: { children: React.ReactNode }) => {
+  return (
     <>
-    <AppHeader/>
-        <main>
-            {children}
-        </main>
+      <AppHeader />
+      <main className="flex-1 overflow-y-auto">{children}</main>
     </>
-    );
+  );
 };
 
 export default Layout;

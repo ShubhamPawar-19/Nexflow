@@ -83,6 +83,11 @@ export const BaseExecutionNode = memo(
                                     alt={name}
                                     width={16}
                                     height={16}
+                                    className={
+                                        Icon === "/logos/openai.svg" || Icon === "/logos/webhook.svg"
+                                            ? "dark:invert"
+                                            : undefined
+                                    }
                                 />
                             ) : (
                                 <Icon className="size-4 text-muted-foreground" />

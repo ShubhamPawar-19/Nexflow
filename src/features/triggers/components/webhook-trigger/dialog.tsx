@@ -11,7 +11,6 @@ import {
 import { Input } from "@/components/ui/input";
 import { Label } from "@/components/ui/label";
 import { CopyIcon } from "lucide-react";
-import { useParams } from "next/navigation";
 import { toast } from "sonner";
 
 interface Props {
@@ -25,10 +24,6 @@ export const WebhookTriggerDialog = ({
     onOpenChange,
     nodeId,
 }: Props) => {
-    const params = useParams();
-
-    const workflowId = params.workflowId as string;
-
     const baseUrl =
         process.env.NEXT_PUBLIC_APP_URL || "http://localhost:3000";
 
@@ -45,7 +40,7 @@ export const WebhookTriggerDialog = ({
 
     return (
         <Dialog open={open} onOpenChange={onOpenChange}>
-            <DialogContent className="p-4">
+            <DialogContent>
                 <DialogHeader>
                     <DialogTitle>
                         Webhook Trigger Configuration

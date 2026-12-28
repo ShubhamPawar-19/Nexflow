@@ -84,9 +84,12 @@ export const Editor = ({ workflowId }: { workflowId: string }) => {
             //     hideAttribution: true,
             // }}
             >
-                <Background />
+                <Background color="var(--border)" gap={20} size={1.25} />
                 <Controls />
-                <MiniMap />
+                <MiniMap
+                    nodeColor="var(--primary)"
+                    maskColor="color-mix(in oklch, var(--background) 80%, transparent)"
+                />
                 <Panel position="top-right">
                     <div className="flex items-center gap-2">
                         <AddNodeButton />

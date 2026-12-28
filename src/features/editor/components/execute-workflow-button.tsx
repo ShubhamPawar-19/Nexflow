@@ -14,7 +14,7 @@ export const ExecuteWorkflowButton = ({
     };
 
     return (
-        <Button size="lg" onClick={handleExecute} disabled={executeWorkflow.isPending}>
+        <Button size="lg" className="shadow-md" onClick={handleExecute} disabled={executeWorkflow.isPending}>
             <FlaskConicalIcon className="size-4"/>
             Execute Workflow
         </Button>

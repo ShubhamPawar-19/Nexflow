@@ -189,15 +189,16 @@ export const WhatsAppDialog = ({
                           rounded-md
                           border
                           border-input
-                          bg-background
+                          bg-transparent
+                          dark:bg-input/30
                           px-3
                           py-2
                           text-sm
-                          ring-offset-background
+                          shadow-xs
                           focus:outline-none
-                          focus:ring-2
-                          focus:ring-ring
-                          focus:ring-offset-2
+                          focus-visible:border-ring
+                          focus-visible:ring-[3px]
+                          focus-visible:ring-ring/50
                           disabled:cursor-not-allowed
                           disabled:opacity-50
                         "

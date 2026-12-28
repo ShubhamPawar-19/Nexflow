@@ -18,8 +18,8 @@ const Page = async ({params}: PageProps ) =>{
     prefetchCredential(credentialId);
 
     return (
-    <div className="p-4 md:px-10 md:py-6 h-full">
-                <div className="mx-auto max-w-3xl w-full flex flex-col gap-y-8 h-full">
+    <div className="h-full p-4 md:px-8 md:py-6">
+                <div className="mx-auto flex h-full w-full max-w-3xl flex-col gap-y-6">
                     <HydrateClient>
                         <ErrorBoundary fallback={<CredentialsError />}>
                         <Suspense fallback={<CredentialsLoading />}>

@@ -109,7 +109,7 @@ export const GmailDialog = ({
                 "
             >
                 {/* Header */}
-                <DialogHeader className="px-6 pt-6">
+                <DialogHeader className="border-b px-6 pt-6 pb-4">
                     <DialogTitle>Gmail Configuration</DialogTitle>
 
                     <DialogDescription>
@@ -220,7 +220,7 @@ export const GmailDialog = ({
                                         <FormControl>
                                             <Textarea
                                                 placeholder="Hello, welcome to NexFlow!"
-                                                className="min-h-37.5 w-full resize-none whitespace-pre-wrap break-words"
+                                                className="min-h-36 w-full resize-none whitespace-pre-wrap break-words"
                                                 {...field}
                                             />
                                         </FormControl>
@@ -229,31 +229,32 @@ export const GmailDialog = ({
                                     </FormItem>
                                 )}
                             />
+
+                            {/* Variable Name */}
+                            <FormField
+                                control={form.control}
+                                name="variableName"
+                                render={({ field }) => (
+                                    <FormItem>
+                                        <FormLabel>Variable Name</FormLabel>
+
+                                        <FormControl>
+                                            <Input
+                                                placeholder="emailResult"
+                                                {...field}
+                                            />
+                                        </FormControl>
+
+                                        <FormMessage />
+
+                                        <p className="text-xs text-muted-foreground">
+                                            Use this name to access the email result in later nodes,
+                                            for example: {"{{emailResult.messageId}}"}
+                                        </p>
+                                    </FormItem>
+                                )}
+                            />
                         </div>
-
-                        <FormField
-                            control={form.control}
-                            name="variableName"
-                            render={({ field }) => (
-                                <FormItem>
-                                    <FormLabel>Variable Name</FormLabel>
-
-                                    <FormControl>
-                                        <Input
-                                            placeholder="emailResult"
-                                            {...field}
-                                        />
-                                    </FormControl>
-
-                                    <FormMessage />
-
-                                    <p className="text-xs text-muted-foreground">
-                                        Use this name to access the email result in later nodes,
-                                        for example: {"{{emailResult.messageId}}"}
-                                    </p>
-                                </FormItem>
-                            )}
-                        />
                         {/* Footer */}
                         <div className="border-t bg-background px-6 py-4">
                             <div className="flex justify-end gap-2">

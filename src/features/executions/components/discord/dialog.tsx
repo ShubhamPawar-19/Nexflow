@@ -70,11 +70,11 @@ export const DiscordDialog = ({
 
     return (
         <Dialog open={open} onOpenChange={onOpenChange}>
-            <DialogContent>
+            <DialogContent className="overflow-y-auto">
                 <DialogHeader>
-                    <DialogTitle>Discord configuration</DialogTitle>
+                    <DialogTitle>Discord Configuration</DialogTitle>
                     <DialogDescription>
-                        Configure to the Discord webhook settings for this node.
+                        Configure the Discord webhook settings for this node.
                     </DialogDescription>
                 </DialogHeader>
                 <Form {...form}>
@@ -131,7 +131,7 @@ export const DiscordDialog = ({
                                     <FormControl>
                                         <Textarea
                                             placeholder="Summary: {{myGemini.text}}"
-                                            className="min-h-[80px font-mono text-sm"
+                                            className="min-h-[80px] font-mono text-sm"
                                             {...field} />
                                     </FormControl>
                                     <FormDescription>

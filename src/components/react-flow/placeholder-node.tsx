@@ -19,9 +19,7 @@ export const  PlaceholderNode = forwardRef<HTMLDivElement,PlaceholderNodeProps>(
   
   return (
     <BaseNode
-      className="bg-card w-auto h-auto border-dashed border-gray-400 p-4 text-center
-       text-gray-400 shadow-none cursor-pointer
-       hover:border-gray-500 hover:bg-gray-50"
+      className="h-auto w-auto cursor-pointer border-dashed border-border bg-card p-4 text-center text-muted-foreground shadow-none transition-colors hover:border-primary/50 hover:bg-accent/50 hover:text-foreground"
       onClick={onClick}
     >
       {children}

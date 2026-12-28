@@ -14,7 +14,7 @@ export function BaseHandle({
     <Handle
       {...props}
       className={cn(
-        "dark:border-secondary dark:bg-secondary h-2.75 w-2.75 rounded-full border border-slate-300 bg-slate-100 transition",
+        "h-2.5 w-2.5 rounded-full border border-muted-foreground/50 bg-card transition-colors hover:border-primary hover:bg-primary/20",
         className,
       )}
     >

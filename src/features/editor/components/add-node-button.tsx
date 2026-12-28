@@ -13,9 +13,10 @@ export const AddNodeButton = memo(() => {
             <Button
                 size="icon"
                 variant="outline"
-                className="bg-background"
+                aria-label="Add node"
+                className="bg-card shadow-sm"
             >
-                <PlusIcon />
+                <PlusIcon className="size-4" />
             </Button>
         </NodeSelector>
     )

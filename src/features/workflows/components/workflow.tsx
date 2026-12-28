@@ -8,20 +8,20 @@ import { useWorkflowParams } from "../hooks/use-workflows-params";
 import { useEntitySearch } from "@/hooks/use-entity-search";
 import type { Workflow } from "@/generated/prisma/client";
 import { WorkflowIcon } from "lucide-react";
-import { formatDistanceToNow} from "date-fns";
+import { formatDistanceToNow } from "date-fns";
 
 export const WorkflowsSearch = () => {
-    const[params , setParams] = useWorkflowParams();
-    const { searchValue , onSearchChange } = useEntitySearch({
+    const [params, setParams] = useWorkflowParams();
+    const { searchValue, onSearchChange } = useEntitySearch({
         params,
         setParams,
     });
 
     return (
-        <EntitySearch 
-        value={searchValue}
-        onChange={onSearchChange}
-        placeholder="Search Workflows"
+        <EntitySearch
+            value={searchValue}
+            onChange={onSearchChange}
+            placeholder="Search workflows"
         />
     );
 };
@@ -29,12 +29,12 @@ export const WorkflowsSearch = () => {
 export const WorkflowsList = () => {
     const workflows = useSuspenseWorkflows();
 
-    return(
+    return (
         <EntityList
-        items={workflows.data.items}
-        getkey={(workflow) => workflow.id}
-        renderItems={(workflow) => <WorkflowItem data={workflow}/>}
-        emptyView={<WorkflowsEmpty />}
+            items={workflows.data.items}
+            getkey={(workflow) => workflow.id}
+            renderItems={(workflow) => <WorkflowItem data={workflow} />}
+            emptyView={<WorkflowsEmpty />}
         />
     )
 };
@@ -59,9 +59,9 @@ export const WorkflowHeader = ({ disabled }: { disabled?: boolean }) => {
             {modal}
             <EntityHeader
                 title="Workflows"
-                description="Create And Manage Your Workflows"
+                description="Create and manage your workflows"
                 onNew={handleCreate}
-                newButtonLabel="New Workflow"
+                newButtonLabel="New workflow"
                 disabled={disabled}
                 isCreating={createWorkflow.isPending}
             />
@@ -72,14 +72,14 @@ export const WorkflowHeader = ({ disabled }: { disabled?: boolean }) => {
 
 export const WorkflowsPagination = () => {
     const workflows = useSuspenseWorkflows();
-    const [params , setParams] = useWorkflowParams();
-    
-    return(
+    const [params, setParams] = useWorkflowParams();
+
+    return (
         <EntityPagination
-        disabled={workflows.isFetching}
-        totalPages={workflows.data.totalCount}
-        page={workflows.data.page}
-        onPageChange={(page) => setParams({ ...params, page})}
+            disabled={workflows.isFetching}
+            totalPages={workflows.data.totalCount}
+            page={workflows.data.page}
+            onPageChange={(page) => setParams({ ...params, page })}
         />
     );
 };
@@ -93,8 +93,8 @@ export const WorkflowsContainer = ({
     return (
         <EntityContainer
             header={<WorkflowHeader />}
-            search={<WorkflowsSearch/>}
-            pagination={<WorkflowsPagination/>}
+            search={<WorkflowsSearch />}
+            pagination={<WorkflowsPagination />}
         >
             {children}
         </EntityContainer>
@@ -102,67 +102,68 @@ export const WorkflowsContainer = ({
 };
 
 export const WorkflowsLoading = () => {
-    return <LoadingView message="Loading workflows..."/>
+    return <LoadingView message="Loading workflows..." />
 };
 
 export const WorkflowsError = () => {
-    return <ErrorView message="Error Loading workflows..."/>
+    return <ErrorView message="Error loading workflows" />
 };
 
 export const WorkflowsEmpty = () => {
     const router = useRouter();
     const createWorkflow = useCreateWorkflow();
-    const { handleError , modal } = useUpgradeModal();
+    const { handleError, modal } = useUpgradeModal();
 
     const handleCreate = () => {
         createWorkflow.mutate(undefined, {
             onError: (error) => {
                 handleError(error);
             },
-            onSuccess: (data) =>{
-                router.push(`/workflows/&{data.id}`);
-            }
-        })
-    }
+            onSuccess: (data) => {
+                router.push(`/workflows/${data.id}`);
+            },
+        });
+    };
     return (
         <>
-        {modal}
-        <EmptyView
-        onNew={handleCreate}
-        message="No Workflows found. Get Started by creating your workflow"
-        />
+            {modal}
+            <EmptyView
+                onNew={handleCreate}
+                message="No workflows found. Get started by creating your first workflow."
+            />
         </>
     );
 };
 
 export const WorkflowItem = ({
     data,
-}:{data: Workflow
+}: {
+    data: Workflow
 }) => {
     const removeWorkflow = useRemoveWorkflow();
 
     const handleRemove = () => {
-        removeWorkflow.mutate({ id: data.id});
+        removeWorkflow.mutate({ id: data.id });
     }
 
     return (
-        <EntityItem 
-        href={`/workflows/${data.id}`}
-        title={data.name}
-        subtitle={
-            <>
-            Updated {formatDistanceToNow(data.updatedAt, {addSuffix: true})}{""}
-            &bull; Created{""}
-            {formatDistanceToNow(data.createdAt, {addSuffix: true})}
-            </>
-        }
-        image={
-            <div className="size-8 flex items-center justify-center">
-                <WorkflowIcon className="size-5 text-muted-foreground"/>
-            </div>
-        }
-        onRemove={handleRemove}
-        isRemoving={removeWorkflow.isPending}
+        <EntityItem
+            href={`/workflows/${data.id}`}
+            title={data.name}
+            subtitle={
+                <>
+                    Updated {formatDistanceToNow(data.updatedAt, { addSuffix: true })}{" "}
+                    &bull; Created{" "}
+                    {formatDistanceToNow(data.createdAt, { addSuffix: true })}
+                </>
+            }
+            image={
+                <div className="flex size-9 shrink-0 items-center justify-center rounded-lg border bg-muted/50">
+                    <WorkflowIcon className="size-4 text-muted-foreground" />
+                </div>
+            }
+            onRemove={handleRemove}
+            isRemoving={removeWorkflow.isPending}
         />
     )
 };

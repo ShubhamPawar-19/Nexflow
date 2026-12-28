@@ -20,7 +20,7 @@ export const CredentialsSearch = () => {
         <EntitySearch
             value={searchValue}
             onChange={onSearchChange}
-            placeholder="Search Credentials"
+            placeholder="Search credentials"
         />
     );
 };
@@ -43,9 +43,9 @@ export const CredentialHeader = ({ disabled }: { disabled?: boolean }) => {
     return (
         <EntityHeader
             title="Credentials"
-            description="Create And Manage Your Credentials"
+            description="Create and manage your credentials"
             newButtonHref="/credentials/new"
-            newButtonLabel="New Credential"
+            newButtonLabel="New credential"
             disabled={disabled}
         />
     )
@@ -83,11 +83,11 @@ export const CredentialsContainer = ({
 };
 
 export const CredentialsLoading = () => {
-    return <LoadingView message="Loading Credentials..." />
+    return <LoadingView message="Loading credentials..." />
 };
 
 export const CredentialsError = () => {
-    return <ErrorView message="Error Loading Credentials..." />
+    return <ErrorView message="Error loading credentials" />
 };
 
 export const CredentialsEmpty = () => {
@@ -99,7 +99,7 @@ export const CredentialsEmpty = () => {
     return (
         <EmptyView
             onNew={handleCreate}
-            message="You haven't created any credentials yet. Get Started by creating your first credential"
+            message="You haven't created any credentials yet. Get started by creating your first credential."
         />
     );
 };
@@ -140,14 +140,20 @@ export const CredentialItem = ({
             title={data.name}
             subtitle={
                 <>
-                    Updated {formatDistanceToNow(data.updatedAt, { addSuffix: true })}{""}
-                    &bull; Created{""}
+                    Updated {formatDistanceToNow(data.updatedAt, { addSuffix: true })}{" "}
+                    &bull; Created{" "}
                     {formatDistanceToNow(data.createdAt, { addSuffix: true })}
                 </>
             }
             image={
-                <div className="size-8 flex items-center justify-center">
-                    <Image src={logo} alt={data.type} width={20} height={20} />
+                <div className="flex size-9 shrink-0 items-center justify-center rounded-lg border bg-muted/50">
+                    <Image
+                        src={logo}
+                        alt={data.type}
+                        width={18}
+                        height={18}
+                        className={data.type === CredentialType.OPENAI ? "dark:invert" : undefined}
+                    />
                 </div>
             }
             onRemove={handleRemove}

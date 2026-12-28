@@ -31,6 +31,8 @@ export const WorkflowActivationButton = ({
 
     return (
         <Button
+            size="lg"
+            className="shadow-md"
             onClick={handleClick}
             disabled={isPending}
             variant={workflow.isActive ? "destructive" : "default"}

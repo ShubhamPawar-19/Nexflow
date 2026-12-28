@@ -3,6 +3,7 @@
 import { Button } from "@/components/ui/button";
 import { SidebarTrigger } from "@/components/ui/sidebar";
 import { SaveIcon } from "lucide-react";
+import { ThemeToggle } from "@/components/theme-toggle";
 import {
     Breadcrumb,
     BreadcrumbItem,
@@ -38,7 +39,8 @@ export const EditorSaveButton = ({ workflowId }: { workflowId: string }) => {
     }
 
     return (
-        <div className="ml-auto">
+        <div className="ml-auto flex items-center gap-2">
+            <ThemeToggle />
             <Button size='sm' onClick={handleSave} disabled={saveWorkflow.isPending}>
                 <SaveIcon className="size-4" />
                 Save
@@ -145,7 +147,7 @@ export const EditorNameInput = ({ workflowId }: { workflowId: string }) => {
         workflowId: string
     }) => {
         return (
-            <header className="flex h-14 shrink items-center gap-2 border-b p-6 bg-background">
+            <header className="flex h-14 shrink-0 items-center gap-2 border-b bg-background px-4 md:px-6">
                 <SidebarTrigger />
                 <div className="flex flex-row items-center justify-between gap-x-4 w-full">
                     <EditorBreadcrumbs workflowId={workflowId} />
