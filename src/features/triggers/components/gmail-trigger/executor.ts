@@ -1,5 +1,8 @@
+
 import type { NodeExecutor } from "@/features/executions/types";
 import { gmailTriggerChannel } from "@/inngest/channels/gmail-trigger";
+import { parseGmailMessage } from "@/lib/gmail/parse-message";
+import { gmail_v1 } from "googleapis";
 
 type GmailTriggerData = Record<string, unknown>;
 
@@ -17,17 +20,52 @@ export const gmailTriggerExecutor: NodeExecutor<GmailTriggerData> =
             }),
         );
 
-        const result = await step.run(
-            "gmail-trigger",
-            async () => context,
-        );
+        try {
+            const result = await step.run(
+                "gmail-trigger",
+                async () => {
+                    const gmailContext = context as {
+                        gmail?: {
+                            message?: gmail_v1.Schema$Message;
+                        };
+                    };
 
-        await publish(
-            gmailTriggerChannel().status({
-                nodeId,
-                status: "success",
-            }),
-        );
+                    const message = gmailContext.gmail?.message;
 
-        return result;
+                    if (!message) {
+                        throw new Error(
+                            "Gmail Trigger: Message data is missing",
+                        );
+                    }
+
+                    const parsedMessage = parseGmailMessage(message);
+
+                    return {
+                        ...context,
+                        gmail: {
+                            ...gmailContext.gmail,
+                            ...parsedMessage,
+                        },
+                    };
+                },
+            );
+
+            await publish(
+                gmailTriggerChannel().status({
+                    nodeId,
+                    status: "success",
+                }),
+            );
+
+            return result;
+        } catch (error) {
+            await publish(
+                gmailTriggerChannel().status({
+                    nodeId,
+                    status: "error",
+                }),
+            );
+
+            throw error;
+        }
     };
