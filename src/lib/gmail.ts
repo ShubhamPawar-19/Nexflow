@@ -6,6 +6,11 @@ const GMAIL_SCOPES = [
 ];
 
 export const createGmailOAuthClient = () => {
+    console.log("GMAIL OAUTH CONFIG", {
+        clientId: process.env.GOOGLE_GMAIL_CLIENT_ID,
+        redirectUri: process.env.GOOGLE_GMAIL_REDIRECT_URI,
+    });
+
     return new google.auth.OAuth2(
         process.env.GOOGLE_GMAIL_CLIENT_ID,
         process.env.GOOGLE_GMAIL_CLIENT_SECRET,

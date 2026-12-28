@@ -1,10 +1,32 @@
+
 "use client";
 
 import { Button } from "@/components/ui/button";
-import { Dialog, DialogContent, DialogDescription, DialogFooter, DialogHeader, DialogTitle } from "@/components/ui/dialog";
-import { Form, FormControl, FormDescription, FormField, FormItem, FormLabel, FormMessage } from "@/components/ui/form";
+import {
+    Dialog,
+    DialogContent,
+    DialogDescription,
+    DialogFooter,
+    DialogHeader,
+    DialogTitle,
+} from "@/components/ui/dialog";
+import {
+    Form,
+    FormControl,
+    FormDescription,
+    FormField,
+    FormItem,
+    FormLabel,
+    FormMessage,
+} from "@/components/ui/form";
 import { Input } from "@/components/ui/input";
-import { Select, SelectContent, SelectItem, SelectTrigger, SelectValue } from "@/components/ui/select";
+import {
+    Select,
+    SelectContent,
+    SelectItem,
+    SelectTrigger,
+    SelectValue,
+} from "@/components/ui/select";
 import { Textarea } from "@/components/ui/textarea";
 import { useCredentialsByType } from "@/features/credentials/hooks/use-credentials";
 import { CredentialType } from "@/generated/prisma/enums";
@@ -36,7 +58,7 @@ interface Props {
     onOpenChange: (open: boolean) => void;
     onSubmit: (values: z.infer<typeof formSchema>) => void;
     defaultValues?: Partial<GeminiFormValues>;
-};
+}
 
 export const GeminiDialog = ({
     open,
@@ -60,7 +82,7 @@ export const GeminiDialog = ({
         },
     });
 
-    // Reset form values when dialog opens with new defaluts
+    // Reset form values when dialog opens with new defaults.
     useEffect(() => {
         if (open) {
             form.reset({
@@ -81,166 +103,176 @@ export const GeminiDialog = ({
     };
 
     return (
-        <>
-            <Dialog open={open} onOpenChange={onOpenChange}>
-                <DialogContent className="flex max-h-[90vh] max-w-2xl flex-col p-0">
-                    <DialogHeader className="px-6 pt-6 pb-4 border-b">
-                        <DialogTitle>Gemini Configuration</DialogTitle>
-                        <DialogDescription>
-                            Configure the AI model and prompts for this node.
-                        </DialogDescription>
-                    </DialogHeader>
-                    <Form {...form}>
-                        <form
-                            onSubmit={form.handleSubmit(handleSubmit)}
-                            className="flex min-h-0 flex-1 flex-col"
-                        >
-                            <div className="flex-1 overflow-y-auto px-6 py-4 space-y-8">
-                                <FormField
-                                    control={form.control}
-                                    name="variableName"
-                                    render={({ field }) => (
-                                        <FormItem>
-                                            <FormLabel>Variable Name</FormLabel>
+        <Dialog open={open} onOpenChange={onOpenChange}>
+            <DialogContent className="flex max-h-[90vh] max-w-2xl flex-col gap-0 overflow-hidden p-0">
+                {/* Fixed Header */}
+                <DialogHeader className="shrink-0 border-b px-6 pt-6 pb-4">
+                    <DialogTitle>Gemini Configuration</DialogTitle>
+                    <DialogDescription>
+                        Configure the AI model and prompts for this node.
+                    </DialogDescription>
+                </DialogHeader>
+
+                <Form {...form}>
+                    <form
+                        onSubmit={form.handleSubmit(handleSubmit)}
+                        className="flex min-h-0 flex-1 flex-col"
+                    >
+                        {/* Scrollable Form Content */}
+                        <div className="min-h-0 flex-1 space-y-8 overflow-y-auto px-6 py-4">
+                            <FormField
+                                control={form.control}
+                                name="variableName"
+                                render={({ field }) => (
+                                    <FormItem>
+                                        <FormLabel>Variable Name</FormLabel>
+                                        <FormControl>
+                                            <Input
+                                                placeholder="myGemini"
+                                                {...field}
+                                            />
+                                        </FormControl>
+                                        <FormDescription>
+                                            Use this name to reference the result in other nodes:{" "}
+                                            {`{{${watchVariableName}.text}}`}
+                                        </FormDescription>
+                                        <FormMessage />
+                                    </FormItem>
+                                )}
+                            />
+
+                            <FormField
+                                control={form.control}
+                                name="credentialId"
+                                render={({ field }) => (
+                                    <FormItem>
+                                        <FormLabel>Gemini Credentials</FormLabel>
+                                        <Select
+                                            onValueChange={field.onChange}
+                                            value={field.value}
+                                            disabled={
+                                                isLoadingCredentials ||
+                                                !credentials?.length
+                                            }
+                                        >
                                             <FormControl>
-                                                <Input
-                                                    placeholder="myGemini"
-                                                    {...field} />
+                                                <SelectTrigger className="w-full">
+                                                    <SelectValue placeholder="Select a credential" />
+                                                </SelectTrigger>
                                             </FormControl>
-                                            <FormDescription>
-                                                use this name to reference the result in other nodes: {""}
-                                                {`{{${watchVariableName}.text}}`}
-                                            </FormDescription>
-                                            <FormMessage />
-                                        </FormItem>
-                                    )}
-                                />
 
-                                <FormField
-                                    control={form.control}
-                                    name="credentialId"
-                                    render={({ field }) => (
-                                        <FormItem>
-                                            <FormLabel>Gemini Credentials</FormLabel>
-                                            <Select
-                                                onValueChange={field.onChange}
-                                                defaultValue={field.value}
-                                                disabled={
-                                                    isLoadingCredentials || !credentials?.length
-                                                }
-                                            >
-                                                <FormControl>
-                                                    <SelectTrigger className="w-full">
-                                                        <SelectValue placeholder="Select a credential" />
-                                                    </SelectTrigger>
-                                                </FormControl>
-                                                <SelectContent>
-                                                    {credentials?.map((option) => (
-                                                        <SelectItem
-                                                            key={option.id}
-                                                            value={option.id}
-                                                        >
-                                                            <div className="flex items-center gap-2">
-                                                                <Image
-                                                                    src="/logos/gemini.svg"
-                                                                    alt="Gemini"
-                                                                    width={16}
-                                                                    height={16}
-                                                                />
-                                                                {option.name}
-                                                            </div>
-                                                        </SelectItem>
-                                                    ))}
-                                                </SelectContent>
-                                            </Select>
-                                            <FormMessage />
-                                        </FormItem>
-                                    )}
-                                />
+                                            <SelectContent>
+                                                {credentials?.map((option) => (
+                                                    <SelectItem
+                                                        key={option.id}
+                                                        value={option.id}
+                                                    >
+                                                        <div className="flex items-center gap-2">
+                                                            <Image
+                                                                src="/logos/gemini.svg"
+                                                                alt="Gemini"
+                                                                width={16}
+                                                                height={16}
+                                                            />
+                                                            {option.name}
+                                                        </div>
+                                                    </SelectItem>
+                                                ))}
+                                            </SelectContent>
+                                        </Select>
+                                        <FormMessage />
+                                    </FormItem>
+                                )}
+                            />
 
-                                <FormField
-                                    control={form.control}
-                                    name="model"
-                                    render={({ field }) => (
-                                        <FormItem>
-                                            <FormLabel>Model</FormLabel>
-
-                                            <Select
-                                                value={field.value}
-                                                onValueChange={field.onChange}
-                                            >
-                                                <FormControl>
-                                                    <SelectTrigger>
-                                                        <SelectValue placeholder="Select a model" />
-                                                    </SelectTrigger>
-                                                </FormControl>
-
-                                                <SelectContent>
-                                                    {AVAILABLE_MODELS.map((model) => (
-                                                        <SelectItem
-                                                            key={model}
-                                                            value={model}
-                                                        >
-                                                            {model}
-                                                        </SelectItem>
-                                                    ))}
-                                                </SelectContent>
-                                            </Select>
-
-                                            <FormMessage />
-                                        </FormItem>
-                                    )}
-                                />
-
-                                <FormField
-                                    control={form.control}
-                                    name="systemPrompt"
-                                    render={({ field }) => (
-                                        <FormItem>
-                                            <FormLabel>System Prompt (Optional)</FormLabel>
+                            <FormField
+                                control={form.control}
+                                name="model"
+                                render={({ field }) => (
+                                    <FormItem>
+                                        <FormLabel>Model</FormLabel>
+                                        <Select
+                                            value={field.value}
+                                            onValueChange={field.onChange}
+                                        >
                                             <FormControl>
-                                                <Textarea
-                                                    placeholder="You are a helpful assistant."
-                                                    className="min-h-20 font-mono text-sm"
-                                                    {...field} />
+                                                <SelectTrigger className="w-full">
+                                                    <SelectValue placeholder="Select a model" />
+                                                </SelectTrigger>
                                             </FormControl>
-                                            <FormDescription>
-                                                Sets the behavior of the assistant. Use {"{{variables}}"}
-                                                for simple values or {"{{json variable}}"} to stringify Objects
-                                            </FormDescription>
-                                            <FormMessage />
-                                        </FormItem>
-                                    )}
-                                />
 
-                                <FormField
-                                    control={form.control}
-                                    name="userPrompt"
-                                    render={({ field }) => (
-                                        <FormItem>
-                                            <FormLabel>User Prompt</FormLabel>
-                                            <FormControl>
-                                                <Textarea
-                                                    placeholder="Summarize the text {{json httpResponse.data}}."
-                                                    className="min-h-32 font-mono text-sm"
-                                                    {...field} />
-                                            </FormControl>
-                                            <FormDescription>
-                                                The Prompt to send to the AI. Use {"{{variables}}"}
-                                                for simple values or {"{{json variable}}"} tp stringify the objects
-                                            </FormDescription>
-                                            <FormMessage />
-                                        </FormItem>
-                                    )}
-                                />
-                            </div>
-                            <DialogFooter className="sticky bottom-0 border-t bg-background px-6 py-4">
-                                <Button type="submit">Save</Button>
-                            </DialogFooter>
-                        </form>
-                    </Form>
-                </DialogContent>
-            </Dialog>
-        </>
+                                            <SelectContent>
+                                                {AVAILABLE_MODELS.map((model) => (
+                                                    <SelectItem
+                                                        key={model}
+                                                        value={model}
+                                                    >
+                                                        {model}
+                                                    </SelectItem>
+                                                ))}
+                                            </SelectContent>
+                                        </Select>
+                                        <FormMessage />
+                                    </FormItem>
+                                )}
+                            />
+
+                            <FormField
+                                control={form.control}
+                                name="systemPrompt"
+                                render={({ field }) => (
+                                    <FormItem>
+                                        <FormLabel>System Prompt (Optional)</FormLabel>
+                                        <FormControl>
+                                            <Textarea
+                                                placeholder="You are a helpful assistant."
+                                                className="min-h-20 font-mono text-sm"
+                                                {...field}
+                                            />
+                                        </FormControl>
+                                        <FormDescription>
+                                            Sets the behavior of the assistant. Use{" "}
+                                            {"{{variables}}"} for simple values or{" "}
+                                            {"{{json variable}}"} to stringify objects.
+                                        </FormDescription>
+                                        <FormMessage />
+                                    </FormItem>
+                                )}
+                            />
+
+                            <FormField
+                                control={form.control}
+                                name="userPrompt"
+                                render={({ field }) => (
+                                    <FormItem>
+                                        <FormLabel>User Prompt</FormLabel>
+                                        <FormControl>
+                                            <Textarea
+                                                placeholder="Summarize the text {{json httpResponse.data}}."
+                                                className="min-h-32 font-mono text-sm"
+                                                {...field}
+                                            />
+                                        </FormControl>
+                                        <FormDescription>
+                                            The prompt to send to the AI. Use{" "}
+                                            {"{{variables}}"} for simple values or{" "}
+                                            {"{{json variable}}"} to stringify objects.
+                                        </FormDescription>
+                                        <FormMessage />
+                                    </FormItem>
+                                )}
+                            />
+                        </div>
+
+                        {/* Fixed Footer */}
+                        <DialogFooter className="mt-auto shrink-0 border-t bg-background px-6 py-4">
+                            <Button type="submit">
+                                Save
+                            </Button>
+                        </DialogFooter>
+                    </form>
+                </Form>
+            </DialogContent>
+        </Dialog>
     );
 };
